@@ -31,6 +31,8 @@
                 </StackPanel>
                 <Button Content="Rögzít" Margin="5" Click="Button_Rogzit_Click"/>
                 <Button Content="Export" Margin="5" Click="Button_Export_Click"/>
+                <Button Content="random100" Margin="5" Click="Button_Click"/>
+                
             </StackPanel>
         </Border>
         <!--<ListBox Grid.Column="1" Grid.RowSpan="2" 

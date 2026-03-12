@@ -50,7 +50,21 @@ namespace WpfAppPenztargep
         }
         private void Button_Export_Click(object sender, RoutedEventArgs e)
         {
+            dgRacs.Items.Refresh();
             dgRacs.ItemsSource = penztar.Tetelek;
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            Random rnd = new Random();
+            for(int i = 0; i < 100; i++)
+            {
+                EFizetesiMod hogyfizetett = rnd.Next(0,2) ==1 ? EFizetesiMod.Bankkartya : EFizetesiMod.Keszpenz;
+                penztar.Rogzit(rnd.Next(0, 1000), hogyfizetett);
+
+
+            }
+            
         }
     }
 }
