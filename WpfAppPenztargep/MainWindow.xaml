@@ -33,9 +33,58 @@
                 <Button Content="Export" Margin="5" Click="Button_Export_Click"/>
             </StackPanel>
         </Border>
-        <ListBox Grid.Column="1" Grid.RowSpan="2" 
+        <!--<ListBox Grid.Column="1" Grid.RowSpan="2" 
                  x:Name="kiiro" 
                  Margin="5" Background="LightYellow"
-                 FontSize="14"/>
+                 FontSize="14"/>-->
+        <DataGrid Grid.Column="1" Grid.RowSpan="2" x:Name="dgRacs" > </DataGrid>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Label Content="Tételek száma:"
+                   Grid.Row="0" Grid.Column="0"
+                   />
+            <Label x:Name="labTetelszam" 
+                   Grid.Row="0" Grid.Column="1"
+                   FontSize="14" Foreground="Red"/>
+
+            <Label Content="Összes forgalom:"
+                   Grid.Row="1" Grid.Column="0"
+                   />
+            <Label x:Name="labOsszforgalom" 
+                   Grid.Row="1" Grid.Column="1"
+                   FontSize="14" Foreground="Red"/>
+
+            <Label Content="Ebből készpénzes:"
+                   Grid.Row="2" Grid.Column="0"
+                   />
+            <Label x:Name="labOsszesKeszpenz" 
+                   Grid.Row="2" Grid.Column="1"
+                   FontSize="14" Foreground="Red"/>
+
+            <Label Content="Ebből bankkártyás:"
+                   Grid.Row="3" Grid.Column="0"
+                   />
+            <Label x:Name="labOsszeBankkartya" 
+                   Grid.Row="3" Grid.Column="1"
+                   FontSize="14" Foreground="Red"/>
+
+
+            <Label Content="Utolsó tétel rögzítése:"
+                   Grid.Row="4" Grid.Column="0"
+                   />
+            <Label x:Name="labUtolsoTetel" 
+                   Grid.Row="4" Grid.Column="1"
+                   FontSize="14" Foreground="Red"/>
+        </Grid>
     </Grid>
 </Window>

@@ -35,19 +35,22 @@ namespace WpfAppPenztargep
         private void Button_Rogzit_Click(object sender, RoutedEventArgs e)
         {
             int osszeg;
-            if (int.TryParse(txtOsszeg.Text, out osszeg))
+            if (!int.TryParse(txtOsszeg.Text, out osszeg))
             {
-
+                MessageBox.Show("Szabalytalan szamformatum!");
+                return;
             }
+            EFizetesiMod hogyfizetett = rdoBankkartya.IsChecked == true ? EFizetesiMod.Bankkartya : EFizetesiMod.Keszpenz;
+            penztar.Rogzit(osszeg, hogyfizetett);
+            labOsszforgalom.Content = penztar.NapiForgalom;
+            labTetelszam.Content = penztar.TetelekSzama;
+            labOsszesKeszpenz.Content = penztar.NapiKeszpenzesForgalom;
+            labOsszeBankkartya.Content = penztar.NapiBankartyasForgalom;
+            labUtolsoTetel.Content = penztar.Tetelek.Last().Idopont;
         }
         private void Button_Export_Click(object sender, RoutedEventArgs e)
         {
-            kiiro.Items.Clear();
-            kiiro.Items.Add("Exportálás...");
-            foreach (var item in penztar.GetCSVLine())
-            {
-                kiiro.Items.Add(item);
-            }
+            dgRacs.ItemsSource = penztar.Tetelek;
         }
     }
 }

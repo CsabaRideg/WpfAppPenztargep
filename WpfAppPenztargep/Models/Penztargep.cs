@@ -27,6 +27,7 @@ namespace WpfAppPenztargep.Models
         public int NapiKeszpenzesForgalom => tetelek.Where(t => t.FizetesiMod == EFizetesiMod.Keszpenz).Sum(t => t.Osszeg);
         public int NapiBankartyasForgalom => tetelek.Where(t => t.FizetesiMod == EFizetesiMod.Bankkartya).Sum(t => t.Osszeg);
 
+        public List<Tetel> Tetelek { get => tetelek; }
 
         public Penztargep(string id)
         {
